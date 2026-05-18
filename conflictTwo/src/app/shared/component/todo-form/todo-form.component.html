@@ -2,8 +2,9 @@
     <div class="card-body">
         <div class="form-group">
             <label for="todoItem">Todo Item</label>
-            <input type="text" class="form-control">
+            <input type="text" #todoItem class="form-control">
         </div>
-        <button class="btn btn-block btn-primary"> Add Todo</button>
+        <button *ngIf="!isInEditMode" class="btn btn-block btn-primary"> Add Todo</button>
+         <button *ngIf="isInEditMode" class="btn btn-block btn-warning" (click)="onUpdatetodo()"> Update Todo</button>
     </div>
 </div>

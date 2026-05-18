@@ -11,10 +11,24 @@ export class TodoDashboardComponent implements OnInit {
 
   todoArr !:Itodo[]; 
 
+  editObjToPatch !: Itodo;
+
   constructor() { }
 
   ngOnInit(): void {
     this.todoArr = todoData
+  }
+
+  getEditObj(editObj : Itodo){
+    this.editObjToPatch = editObj;
+
+  }
+
+
+  getUpdatedObj(upadatedObj : Itodo){
+    let GET_INDEX = this.todoArr.findIndex(t =>t.id === upadatedObj.id)
+    this.todoArr[GET_INDEX] = upadatedObj;
+
   }
 
 }

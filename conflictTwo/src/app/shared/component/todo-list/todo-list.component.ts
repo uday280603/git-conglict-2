@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Itodo } from '../../model/Itodo';
 
 @Component({
@@ -10,9 +10,16 @@ export class TodoListComponent implements OnInit {
 
   @Input() getAlltodos !:Itodo[]; 
 
+  @Output() emitEditObj : EventEmitter<Itodo> = new EventEmitter<Itodo>()
+
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  onEdittodo( editObj : Itodo){
+    this.emitEditObj.emit(editObj);
+
   }
 
 }

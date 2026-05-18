@@ -5,7 +5,7 @@
 
                <span> {{todo.todoItem}}</span>
                 <div class="d-flex justify-content-between">
-                    <button class="btn btn-sm btn-primary mr-2">Edit</button>
+                    <button class="btn btn-sm btn-primary mr-2" (click)="onEdittodo(todo)">Edit</button>
                     <button class="btn btn-sm btn-danger">Delete</button>
                 </div>
             </li>
