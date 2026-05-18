@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Itodo } from '../../model/Itodo';
 
 @Component({
@@ -9,10 +9,19 @@ import { Itodo } from '../../model/Itodo';
 export class TodoListComponent implements OnInit {
 
   @Input() getAlltodos !:Itodo[]; 
+  @Output() emitRemoveId : EventEmitter<number> = new EventEmitter<number>()
+ 
 
   constructor() { }
 
   ngOnInit(): void {
   }
+
+    onRemove(id: number){
+      console.log(id);
+      this.emitRemoveId.emit(id)
+      
+    }
+
 
 }

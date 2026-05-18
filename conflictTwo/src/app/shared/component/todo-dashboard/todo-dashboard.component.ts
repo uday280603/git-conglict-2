@@ -10,11 +10,16 @@ import { todoData } from '../../const/todoData';
 export class TodoDashboardComponent implements OnInit {
 
   todoArr !:Itodo[]; 
-
+  
   constructor() { }
 
   ngOnInit(): void {
     this.todoArr = todoData
+  }
+
+  getRemoveId(id: number){
+    let getIndex = this.todoArr.findIndex(t => t.id === id)
+    this.todoArr.splice(getIndex, 1)
   }
 
 }
