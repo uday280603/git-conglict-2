@@ -9,6 +9,8 @@ import { Itodo } from '../../model/Itodo';
 export class TodoListComponent implements OnInit {
 
   @Input() getAlltodos !:Itodo[]; 
+  @Output() emitRemoveId : EventEmitter<number> = new EventEmitter<number>()
+ 
 
   @Output() emitEditObj : EventEmitter<Itodo> = new EventEmitter<Itodo>()
 
@@ -21,5 +23,11 @@ export class TodoListComponent implements OnInit {
     this.emitEditObj.emit(editObj);
 
   }
+    onRemove(id: number){
+      console.log(id);
+      this.emitRemoveId.emit(id)
+      
+    }
+
 
 }

@@ -13,6 +13,7 @@ export class TodoDashboardComponent implements OnInit {
 
   editObjToPatch !: Itodo;
 
+  
   constructor() { }
 
   ngOnInit(): void {
@@ -28,7 +29,11 @@ export class TodoDashboardComponent implements OnInit {
   getUpdatedObj(upadatedObj : Itodo){
     let GET_INDEX = this.todoArr.findIndex(t =>t.id === upadatedObj.id)
     this.todoArr[GET_INDEX] = upadatedObj;
+  }
 
+  getRemoveId(id: number){
+    let getIndex = this.todoArr.findIndex(t => t.id === id)
+    this.todoArr.splice(getIndex, 1)
   }
 
 }

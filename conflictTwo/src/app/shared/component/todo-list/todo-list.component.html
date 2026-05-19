@@ -1,14 +1,24 @@
 <div class="card">
-    <div class="card-body">
-        <ul class="list-group">
-            <li class="list-group-item  d-flex justify-content-between" *ngFor="let todo of getAlltodos">
+  <div class="card-body">
+    <ul class="list-group">
+      <li
+        class="list-group-item d-flex justify-content-between"
+        *ngFor="let todo of getAlltodos"
+      >
+        <span> {{ todo.todoItem }}</span>
+        <div class="d-flex justify-content-between">
+          <button
+            class="btn btn-sm btn-primary mr-2"
+            (click)="onEdittodo(todo)"
+          >
+            Edit
+          </button>
 
-               <span> {{todo.todoItem}}</span>
-                <div class="d-flex justify-content-between">
-                    <button class="btn btn-sm btn-primary mr-2" (click)="onEdittodo(todo)">Edit</button>
-                    <button class="btn btn-sm btn-danger">Delete</button>
-                </div>
-            </li>
-        </ul>
-    </div>
+          <button (click)="onRemove(todo.id)" class="btn btn-sm btn-danger">
+            Delete
+          </button>
+        </div>
+      </li>
+    </ul>
+  </div>
 </div>
