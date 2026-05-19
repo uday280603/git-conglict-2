@@ -2,7 +2,8 @@
   <div class="col-md-6">
     <app-todo-form
       [editObj]="editObjToPatch"
-      (emitUpadatedObj)="getUpdatedObj($event)"
+      (emitUpdatedObj)="getUpdatedObj($event)"
+         (emitNewTodoObj) = "getNewTodo($event)"
     ></app-todo-form>
   </div>
   <div class="col-md-6">
@@ -13,3 +14,8 @@
     ></app-todo-list>
   </div>
 </div>
+
+
+
+
+

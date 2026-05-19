@@ -9,6 +9,7 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
+
 import { Itodo } from '../../model/Itodo';
 
 @Component({
@@ -17,29 +18,65 @@ import { Itodo } from '../../model/Itodo';
   styleUrls: ['./todo-form.component.scss'],
 })
 export class TodoFormComponent implements OnInit, OnChanges {
+
   @Input() editObj!: Itodo;
+
   @ViewChild('todoItem') todoItem!: ElementRef;
-  @Output() emitUpadatedObj: EventEmitter<Itodo> = new EventEmitter<Itodo>();
+
+  @Output() emitUpdatedObj: EventEmitter<Itodo> =
+    new EventEmitter<Itodo>();
+
+  @Output() emitNewTodoObj: EventEmitter<Itodo> =
+    new EventEmitter<Itodo>();
+
   isInEditMode: boolean = false;
 
-  constructor() {}
+  constructor() { }
+
+  ngOnInit(): void { }
+
   ngOnChanges(changes: SimpleChanges): void {
-    if (!!changes['editObj'].currentValue) {
-      this.todoItem.nativeElement.value = this.editObj.todoItem;
+
+    if (
+      changes['editObj'] &&
+      changes['editObj'].currentValue
+    ) {
+
+      this.todoItem.nativeElement.value =
+        this.editObj.todoItem;
+
       this.isInEditMode = true;
     }
   }
 
-  ngOnInit(): void {}
+  onUpdateTodo() {
 
-  onUpdatetodo() {
-    let UPDATED_TODO: Itodo = {
+    let UPDATED_OBJ: Itodo = {
       id: this.editObj.id,
       todoItem: this.todoItem.nativeElement.value,
     };
 
-    this.emitUpadatedObj.emit(UPDATED_TODO);
+    this.emitUpdatedObj.emit(UPDATED_OBJ);
+
     this.todoItem.nativeElement.value = '';
+
     this.isInEditMode = false;
+  }
+
+  onAddTodo() {
+    let val1: string = this.todoItem.nativeElement.value;
+    if (val1.length > 0) {
+      let NEW_TODO: Itodo = {
+        id: new Date().getTime(),
+        todoItem: this.todoItem.nativeElement.value,
+      };
+
+      this.emitNewTodoObj.emit(NEW_TODO);
+
+      this.todoItem.nativeElement.value = '';
+
+    }
+
+
   }
 }

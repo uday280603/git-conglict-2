@@ -36,4 +36,9 @@ export class TodoDashboardComponent implements OnInit {
     this.todoArr.splice(getIndex, 1)
   }
 
+  getNewTodo(newObj : Itodo){
+    this.todoArr.unshift(newObj)
+
+  }
+
 }
