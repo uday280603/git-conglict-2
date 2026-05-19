@@ -17,7 +17,7 @@ export class TodoListComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onEdittodo( editObj : Itodo){
+  onEditTodo( editObj : Itodo){
     this.emitEditObj.emit(editObj);
 
   }

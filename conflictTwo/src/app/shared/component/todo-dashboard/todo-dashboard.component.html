@@ -1,9 +1,19 @@
 <div class="row">
-    <div class="col-md-6"><app-todo-form
-        [editObj]="editObjToPatch"
-        (emitUpadatedObj)="getUpdatedObj($event)"
-        ></app-todo-form></div>
-    <div class="col-md-6"><app-todo-list [getAlltodos]="todoArr"
-        (emitEditObj)="getEditObj($event)"
-        ></app-todo-list></div>
+
+    <div class="col-md-6">
+        <app-todo-form
+            [editObj]="editObjToPatch"
+            (emitUpdatedObj)="getUpdatedObj($event)"
+            (emitNewTodoObj) = "getNewTodo($event)"
+            ></app-todo-form>
+        
+    </div>
+
+    <div class="col-md-6">
+        <app-todo-list
+            [getAlltodos]="todoArr"
+            (emitEditObj)="getEditObj($event)">
+        </app-todo-list>
+    </div>
+
 </div>
